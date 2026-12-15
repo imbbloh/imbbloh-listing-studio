@@ -894,7 +894,7 @@ function genCodeNS(name, price) {
 
   if (codeSub === 'dlc') {
     txt =
-      hdrBase + ' (Upgrade Pack / DLC) [Nintendo Official Digital Codes]\n\n' +
+      hdrBase + ' (Upgrade Pack / DLC) [Nintendo Official Digital eShop Codes]\n\n' +
       name + ' (DLC) \u2013 Digital Game Code\n\n' +
       bl + '\n\n' +
       '\uD83D\uDD39DLC: ' + name + ' - $' + price + '\n\n' +
@@ -904,7 +904,7 @@ function genCodeNS(name, price) {
   } else if (codeSub === 'upgrade') {
     var upgradeBaseName = name.replace(/\s*Upgrade Pack\s*$/i, '');
     txt =
-      hdrNS2 + ' (Upgrade Pack / DLC) [Nintendo Official Digital Codes]\n\n' +
+      hdrNS2 + ' (Upgrade Pack / DLC) [Nintendo Official Digital eShop Codes]\n\n' +
       upgradeBaseName + ' (Upgrade Pack) \u2013 Digital Game Code\n\n' +
       bl + '\n\n' +
       '\uD83D\uDD39 Upgrade Pack: Nintendo Switch 2 Edition - $' + price + '\n\n' +
@@ -913,7 +913,7 @@ function genCodeNS(name, price) {
 
   } else {
     txt =
-      hdrBase + ' [Nintendo Official Digital Codes]\n\n' +
+      hdrBase + ' [Nintendo Official Digital eShop Codes]\n\n' +
       name + ' \u2013 Digital Game Code\n\n' +
       bl + '\n\n' +
       footer +

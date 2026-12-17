@@ -143,29 +143,85 @@ input::placeholder { color: var(--muted); opacity: 0.5; }
 }
 .price-wrap input { padding-left: 26px; }
 
-/* ── Platform Pills ── */
-.platform-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+/* ── Platform Buttons ── */
+.platform-grid { display: flex; gap: 10px; }
 
-.plat-pill {
-  padding: 11px 8px; border-radius: 9px;
-  border: 1px solid var(--border); background: var(--surface2);
-  font-family: 'Syne', sans-serif; font-weight: 700;
-  font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase;
-  cursor: pointer; text-align: center; line-height: 1.5;
-  user-select: none; -webkit-user-select: none;
+.plat-btn {
+  flex: 1; border-radius: 14px; overflow: hidden;
+  background: var(--surface2); border: 1.5px solid var(--border);
+  cursor: pointer; user-select: none; -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
+  transition: transform 0.1s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.plat-btn:active { transform: scale(0.97); }
+.plat-btn.dimmed { opacity: 0.25; pointer-events: none; }
+
+.plat-btn.sel-ns {
+  border-color: rgba(230,0,18,0.55);
+  box-shadow: 0 4px 16px rgba(230,0,18,0.18), 0 0 0 3px rgba(230,0,18,0.08);
+}
+.plat-btn.sel-ps {
+  border-color: rgba(0,80,200,0.55);
+  box-shadow: 0 4px 16px rgba(0,80,200,0.18), 0 0 0 3px rgba(0,80,200,0.08);
 }
 
-.pill-icon { font-size: 1rem; display: block; margin-bottom: 2px; }
-.pill-icon-svg { display: block; margin: 0 auto 3px; width: 32px; height: 32px; }
+.plat-main {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 18px 10px 14px; gap: 10px;
+}
 
-.ns-pill { color: #cc0000; border-color: rgba(224,0,0,0.25); }
-.ns-pill.sel { background: rgba(224,0,0,0.12); border-color: #e00000; color: #ff3333; }
+.logo-badge {
+  width: 56px; height: 56px; border-radius: 13px;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  transition: transform 0.18s ease, box-shadow 0.2s ease;
+}
+.plat-btn.sel-ns .logo-badge,
+.plat-btn.sel-ps .logo-badge { transform: scale(1.05); }
 
-.ps-pill { color: var(--blue); border-color: rgba(0,112,209,0.25); }
-.ps-pill.sel { background: rgba(0,112,209,0.12); border-color: var(--blue); color: #3399ff; }
-.ps-pill.dimmed { opacity: 0.25; pointer-events: none; cursor: not-allowed; }
-.ps-pill img { filter: brightness(0) invert(30%) sepia(95%) saturate(2000%) hue-rotate(193deg) brightness(96%); }
+.ns-badge { background: #E60012; box-shadow: 0 2px 8px rgba(230,0,18,0.3); }
+.plat-btn.sel-ns .ns-badge { box-shadow: 0 4px 14px rgba(230,0,18,0.45); }
+.ns-badge svg { width: 70%; height: 70%; fill: white; display: block; }
+
+.ps-badge { background: #003087; box-shadow: 0 2px 8px rgba(0,48,135,0.3); }
+.plat-btn.sel-ps .ps-badge { box-shadow: 0 4px 14px rgba(0,48,135,0.45); }
+.ps-badge img {
+  width: 72%; height: 72%; object-fit: contain; display: block;
+  filter: brightness(0) invert(1);
+}
+
+.plat-name {
+  font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 700;
+  letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--text); text-align: center; white-space: nowrap;
+  transition: color 0.2s;
+}
+.sel-ns .plat-name { color: #ff4444; }
+.sel-ps .plat-name { color: #4d9fff; }
+
+/* Scope bar */
+.scope-bar { display: flex; border-top: 1px solid var(--border); }
+.sel-ns .scope-bar { border-top-color: rgba(230,0,18,0.2); }
+.sel-ps .scope-bar { border-top-color: rgba(0,80,200,0.2); }
+
+.scope-opt {
+  flex: 1; padding: 9px 4px 10px; text-align: center;
+  font-family: 'DM Mono', monospace; font-size: 8px; font-weight: 600;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  color: rgba(238,238,242,0.28); cursor: pointer;
+  background: var(--surface2);
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+.scope-opt:first-child { border-right: 1px solid var(--border); }
+.scope-opt:hover { background: rgba(255,255,255,0.05); color: rgba(238,238,242,0.6); }
+
+.scope-opt.act-ns { background: #E60012; color: #fff; font-weight: 700; }
+.scope-opt.act-ns:first-child { border-right-color: rgba(255,255,255,0.2); }
+.scope-opt.dim-ns { background: rgba(230,0,18,0.08); color: rgba(255,80,80,0.55); }
+
+.scope-opt.act-ps { background: #003087; color: #fff; font-weight: 700; }
+.scope-opt.act-ps:first-child { border-right-color: rgba(255,255,255,0.2); }
+.scope-opt.dim-ps { background: rgba(0,80,200,0.08); color: rgba(80,150,255,0.55); }
 
 .ns-only-note {
   font-size: 0.7rem; color: var(--green);
@@ -422,10 +478,32 @@ input::placeholder { color: var(--muted); opacity: 0.5; }
     <div class="form-group">
       <label>Platform</label>
       <div class="platform-grid">
-        <div class="plat-pill ns-pill" id="p-ns12"><svg class="pill-icon-svg" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" fill="#E60012"><path fill-rule="evenodd" d="M196 32H144C82.1 32 32 82.1 32 144v224c0 61.9 50.1 112 112 112h52c8.8 0 16-7.2 16-16V48c0-8.8-7.2-16-16-16zm-52 48h20v352h-20c-35.3 0-64-28.7-64-64V144c0-35.3 28.7-64 64-64z"/><circle cx="128" cy="152" r="30"/><path fill-rule="evenodd" d="M368 32h-52c-8.8 0-16 7.2-16 16v416c0 8.8 7.2 16 16 16h52c61.9 0 112-50.1 112-112V144c0-61.9-50.1-112-112-112zm16 328c-16.6 0-30-13.4-30-30s13.4-30 30-30 30 13.4 30 30-13.4 30-30 30z"/></svg>NS1 &amp; NS2</div>
-        <div class="plat-pill ns-pill" id="p-ns2"><svg class="pill-icon-svg" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" fill="#E60012"><path fill-rule="evenodd" d="M196 32H144C82.1 32 32 82.1 32 144v224c0 61.9 50.1 112 112 112h52c8.8 0 16-7.2 16-16V48c0-8.8-7.2-16-16-16zm-52 48h20v352h-20c-35.3 0-64-28.7-64-64V144c0-35.3 28.7-64 64-64z"/><circle cx="128" cy="152" r="30"/><path fill-rule="evenodd" d="M368 32h-52c-8.8 0-16 7.2-16 16v416c0 8.8 7.2 16 16 16h52c61.9 0 112-50.1 112-112V144c0-61.9-50.1-112-112-112zm16 328c-16.6 0-30-13.4-30-30s13.4-30 30-30 30 13.4 30 30-13.4 30-30 30z"/></svg>NS2 Only</div>
-        <div class="plat-pill ps-pill" id="p-ps45"><img class="pill-icon-svg" src="assets/ps-logo.png" alt="PlayStation">PS4 &amp; PS5</div>
-        <div class="plat-pill ps-pill" id="p-ps5"><img class="pill-icon-svg" src="assets/ps-logo.png" alt="PlayStation">PS5 Only</div>
+        <!-- Nintendo Switch -->
+        <div class="plat-btn" id="plat-ns">
+          <div class="plat-main" id="plat-ns-main">
+            <div class="logo-badge ns-badge">
+              <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M196 32H144C82.1 32 32 82.1 32 144v224c0 61.9 50.1 112 112 112h52c8.8 0 16-7.2 16-16V48c0-8.8-7.2-16-16-16zm-52 48h20v352h-20c-35.3 0-64-28.7-64-64V144c0-35.3 28.7-64 64-64z"/><circle cx="128" cy="152" r="30"/><path fill-rule="evenodd" d="M368 32h-52c-8.8 0-16 7.2-16 16v416c0 8.8 7.2 16 16 16h52c61.9 0 112-50.1 112-112V144c0-61.9-50.1-112-112-112zm16 328c-16.6 0-30-13.4-30-30s13.4-30 30-30 30 13.4 30 30-13.4 30-30 30z"/></svg>
+            </div>
+            <div class="plat-name">Nintendo Switch</div>
+          </div>
+          <div class="scope-bar">
+            <div class="scope-opt" id="scope-ns12">NS1 &amp; NS2</div>
+            <div class="scope-opt" id="scope-ns2">NS2 Only</div>
+          </div>
+        </div>
+        <!-- PlayStation -->
+        <div class="plat-btn" id="plat-ps">
+          <div class="plat-main" id="plat-ps-main">
+            <div class="logo-badge ps-badge">
+              <img src="assets/ps-logo.png" alt="PlayStation">
+            </div>
+            <div class="plat-name">PlayStation</div>
+          </div>
+          <div class="scope-bar">
+            <div class="scope-opt" id="scope-ps45">PS4 &amp; PS5</div>
+            <div class="scope-opt" id="scope-ps5">PS5 Only</div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -630,7 +708,7 @@ function setMode(m) {
   // Reset subtype to full when switching to game mode
   if (!isCode) {
     setSub('full');
-    el('p-ns12').classList.remove('dimmed');
+    el('scope-ns12').classList.remove('dimmed');
     // Re-enable upgrade pill
     el('sub-upgrade').classList.remove('dimmed');
     el('sub-upgrade').style.opacity = '';
@@ -662,55 +740,40 @@ function setSub(s) {
   });
   el('sub-' + s).classList.add('on');
 
-  // Upgrade Pack = NS2 only — dim NS1&2 and PS pills
-  var ns12 = el('p-ns12');
+  // Upgrade Pack = NS2 only — dim NS button's NS1&2 scope and entire PS button
   if (s === 'upgrade') {
-    ns12.classList.add('dimmed');
-    ns12.style.opacity = '0.25';
-    ns12.style.pointerEvents = 'none';
-    ['p-ps45', 'p-ps5'].forEach(function(id) {
-      el(id).classList.add('dimmed');
-      el(id).style.opacity = '0.25';
-      el(id).style.pointerEvents = 'none';
-    });
-    // Auto-select NS2 (switch away from PS if needed)
-    if (platSel !== 'ns2') {
-      if (platSel) el('p-' + platSel).classList.remove('sel');
-      platSel = 'ns2';
-      el('p-ns2').classList.add('sel');
-    }
+    el('scope-ns12').classList.add('dimmed');
+    el('plat-ps').classList.add('dimmed');
+    // Auto-select NS2 (switch away from PS or NS1&2 if needed)
+    if (platSel !== 'ns2') { platSel = 'ns2'; renderPlatUI(); }
   } else {
-    ns12.classList.remove('dimmed');
-    ns12.style.opacity = '';
-    ns12.style.pointerEvents = '';
-    ['p-ps45', 'p-ps5'].forEach(function(id) {
-      el(id).classList.remove('dimmed');
-      el(id).style.opacity = '';
-      el(id).style.pointerEvents = '';
-    });
+    el('scope-ns12').classList.remove('dimmed');
+    el('plat-ps').classList.remove('dimmed');
   }
+}
+
+// ── Platform UI render ─────────────────────────────────────────────────────
+function renderPlatUI() {
+  var nsOn = platSel === 'ns12' || platSel === 'ns2';
+  var psOn = platSel === 'ps45' || platSel === 'ps5';
+  el('plat-ns').className = 'plat-btn' + (nsOn ? ' sel-ns' : '');
+  el('plat-ps').className = 'plat-btn' + (psOn ? ' sel-ps' : '');
+  el('scope-ns12').className = 'scope-opt' + (platSel==='ns12' ? ' act-ns' : nsOn ? ' dim-ns' : '');
+  el('scope-ns2').className  = 'scope-opt' + (platSel==='ns2'  ? ' act-ns' : nsOn ? ' dim-ns' : '');
+  el('scope-ps45').className = 'scope-opt' + (platSel==='ps45' ? ' act-ps' : psOn ? ' dim-ps' : '');
+  el('scope-ps5').className  = 'scope-opt' + (platSel==='ps5'  ? ' act-ps' : psOn ? ' dim-ps' : '');
 }
 
 // ── Platform select ────────────────────────────────────────────────────────
 function setPlat(p) {
-  // Block NS1&2 when upgrade pack selected
   if (codeSub === 'upgrade' && p === 'ns12') return;
-  // Block PS when upgrade pack selected (NS2-only)
   if (codeSub === 'upgrade' && (p === 'ps45' || p === 'ps5')) return;
-  // Block if already selected
-  if (platSel === p) return;
-
-  if (platSel) el('p-' + platSel).classList.remove('sel');
   platSel = p;
-  el('p-' + p).classList.add('sel');
-
+  renderPlatUI();
   if (appMode === 'game') autoUrl();
-
   if (appMode === 'code') {
     var isPS = p === 'ps45' || p === 'ps5';
-    // If switching to PS while Upgrade Pack was on, revert to Full Game
     if (isPS && codeSub === 'upgrade') setSub('full');
-    // Dim Upgrade Pack for PS platforms (not applicable)
     el('sub-upgrade').classList.toggle('dimmed', isPS);
     el('sub-upgrade').style.opacity       = isPS ? '0.3' : '';
     el('sub-upgrade').style.pointerEvents = isPS ? 'none' : '';
@@ -1155,9 +1218,32 @@ function showToast(msg, isErr) {
 el('btnGame').addEventListener('click', function() { setMode('game'); });
 el('btnCode').addEventListener('click', function() { setMode('code'); });
 
-// Platform pills
-['ns12', 'ns2', 'ps45', 'ps5'].forEach(function(p) {
-  el('p-' + p).addEventListener('click', function() { setPlat(p); });
+// Platform buttons — logo cycles scope; scope segments select or deselect
+el('plat-ns-main').addEventListener('click', function() {
+  if (platSel === 'ns12') setPlat('ns2');
+  else if (platSel === 'ns2') setPlat('ns12');
+  else setPlat('ns12');
+});
+el('plat-ps-main').addEventListener('click', function() {
+  if (platSel === 'ps45') setPlat('ps5');
+  else if (platSel === 'ps5') setPlat('ps45');
+  else setPlat('ps45');
+});
+el('scope-ns12').addEventListener('click', function(e) {
+  e.stopPropagation();
+  if (platSel === 'ns12') { platSel = null; renderPlatUI(); } else setPlat('ns12');
+});
+el('scope-ns2').addEventListener('click', function(e) {
+  e.stopPropagation();
+  if (platSel === 'ns2') { platSel = null; renderPlatUI(); } else setPlat('ns2');
+});
+el('scope-ps45').addEventListener('click', function(e) {
+  e.stopPropagation();
+  if (platSel === 'ps45') { platSel = null; renderPlatUI(); } else setPlat('ps45');
+});
+el('scope-ps5').addEventListener('click', function(e) {
+  e.stopPropagation();
+  if (platSel === 'ps5') { platSel = null; renderPlatUI(); } else setPlat('ps5');
 });
 
 // Code subtype pills
